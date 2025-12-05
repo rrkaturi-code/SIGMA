@@ -1,0 +1,246 @@
+<!-- Clicker to earn images -->
+    <div id="clicker-area" style="position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:1200;text-align:center;">
+      <button id="clicker-btn" style="background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;font-size:1.2em;">Click to Earn Image</button>
+      <div id="clicker-status" style="margin-top:1em;color:#1976d2;font-weight:bold;"></div>
+    </div>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Sigma website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="announcement-banner"></div>
+  <div style="margin-top:20px;">
+        <span id="rarity-label" style="font-weight:bold;"></span><br>
+        <img id="selected-image" src="" alt="Selected" style="max-width:300px;max-height:300px;border-radius:12px;box-shadow:0 2px 8px #1976d2;">
+    </div>
+
+    <!-- Modal for result -->
+    <div id="result-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:1000;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;text-align:center;">
+        <h2 id="modal-title"></h2>
+        <img id="modal-image" src="" alt="Result" style="max-width:300px;max-height:300px;border-radius:12px;box-shadow:0 2px 8px #1976d2;">
+        <p id="modal-rarity" style="font-size:1.2em;font-weight:bold;"></p>
+        <button onclick="document.getElementById('result-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" style="display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:2000;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;text-align:center;">
+        <form id="login-form">
+          <h2>Login</h2>
+          <input type="text" id="login-username" placeholder="Username" style="margin-bottom:1em;width:80%;padding:0.5em;"><br>
+          <input type="password" id="login-password" placeholder="Password" style="margin-bottom:1em;width:80%;padding:0.5em;"><br>
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Login</button>
+          <div id="loginError" style="color:red;display:none;margin-top:5px;"></div>
+        </form>
+        <hr style="margin:2em 0;">
+        <h3>Create Account</h3>
+        <form id="register-form">
+          <input type="text" id="register-username" placeholder="New Username" style="margin-bottom:1em;width:80%;padding:0.5em;"><br>
+          <input type="password" id="register-password" placeholder="New Password" style="margin-bottom:1em;width:80%;padding:0.5em;"><br>
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Register</button>
+          <div id="registerError" style="color:red;display:none;margin-top:5px;"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Picture Display -->
+    <div id="profile-pic-area" style="position:fixed;top:24px;right:24px;z-index:1100;text-align:center;">
+      <img id="profile-pic" src="" alt="Profile Picture" style="width:80px;height:80px;border-radius:50%;box-shadow:0 2px 8px #1976d2;border:3px solid #1976d2;background:#fff;object-fit:cover;">
+      <div id="profile-username" style="font-weight:bold;color:#1976d2;margin-top:0.5em;"></div>
+    </div>
+
+    <!-- Inventory & Add Image Modal -->
+    <div id="inventory-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:1500;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;max-height:80vh;overflow-y:auto;">
+        <h2>Your Inventory</h2>
+        <div id="inventory-list" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1em;"></div>
+        <button onclick="document.getElementById('inventory-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <button id="open-inventory-btn" style="position:fixed;bottom:24px;right:24px;z-index:1200;background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;">Inventory</button>
+    <button id="open-gallery-btn" style="position:fixed;bottom:80px;left:24px;z-index:1200;background:#42a5f5;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px rgba(66,165,245,0.8);cursor:pointer;">View Gallery</button>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:3000;justify-content:center;align-items:flex-start;padding-top:40px;">
+      <div class="bubble-panel" style="padding:2em;max-width:90vw;min-width:350px;text-align:center;max-height:90vh;overflow-y:auto;width:90%;">
+        <h2>Admin Panel</h2>
+        <div id="admin-accounts-list" style="margin-bottom:2em;"></div>
+        <div id="admin-full-access">
+          <h3>Upload New Image</h3>
+          <form id="admin-upload-form" class="bubble-form">
+            <label for="admin-upload-name">Picture title</label>
+            <input type="text" id="admin-upload-name" class="bubble-input" placeholder="Glittering night" />
+            <label for="admin-upload-file">Choose file</label>
+            <input type="file" id="admin-upload-file" accept="image/*" class="bubble-input">
+            <label for="admin-upload-rarity">Rarity</label>
+            <select id="admin-upload-rarity" class="bubble-select">
+              <option value="unreal">Unreal</option>
+              <option value="legendary">Legendary</option>
+              <option value="rare">Rare</option>
+              <option value="common">Common</option>
+            </select>
+            <button type="submit" class="bubble-button">Upload</button>
+          </form>
+          <h3>Spawn & manage pictures</h3>
+          <form id="admin-spawn-form" class="bubble-form">
+            <label>Target user</label>
+            <select id="admin-spawn-user" class="bubble-select"></select>
+            <label>Image URL</label>
+            <input type="text" id="admin-spawn-url" class="bubble-input" placeholder="https://" />
+            <label>Picture title</label>
+            <input type="text" id="admin-spawn-name" class="bubble-input" placeholder="Mystic art" />
+            <label>Rarity</label>
+            <select id="admin-spawn-rarity" class="bubble-select">
+              <option value="unreal">Unreal</option>
+              <option value="legendary">Legendary</option>
+              <option value="rare">Rare</option>
+              <option value="common">Common</option>
+            </select>
+            <button type="submit" class="bubble-button">Spawn for user</button>
+          </form>
+          <h3>Image Cleanup</h3>
+          <form id="admin-delete-image-form" class="bubble-form">
+            <label>Image URL to erase</label>
+            <input type="text" id="admin-delete-image-url" class="bubble-input" placeholder="https://" />
+            <button type="submit" class="bubble-button">Delete image everywhere</button>
+          </form>
+          <h3>Announcement Broadcast</h3>
+          <form id="admin-announcement-form" class="bubble-form">
+            <label for="admin-announcement-input">Message shown on the main menu</label>
+            <textarea id="admin-announcement-input" class="bubble-input" placeholder="Write your announcement here..." rows="3" style="resize:vertical;"></textarea>
+            <button type="submit" class="bubble-button">Publish announcement</button>
+          </form>
+          <button type="button" id="admin-delete-all-btn" class="bubble-button" style="background:#d32f2f;margin-top:0.25em;">Delete every picture</button>
+          <div id="admin-picture-index" class="bubble-index" style="margin-bottom:1em;"></div>
+          <div id="admin-image-gui" class="bubble-index" style="margin-top:1.5em;"></div>
+        </div>
+        <div id="admin-moderator-section">
+            <div id="admin-messages-list" style="margin-bottom:2em;"></div>
+            <div id="admin-online-panel" class="bubble-index" style="margin-bottom:1.5em;">
+              <h3>Online Users</h3>
+              <div id="admin-online-users-list"></div>
+            </div>
+          <h3>Clicker Controls</h3>
+          <form id="admin-luck-form" style="margin-bottom:1em;">
+            <select id="admin-luck-user" style="padding:0.5em;"></select>
+            <select id="admin-luck-multiplier" style="padding:0.5em;">
+              <option value="1">1x Luck</option>
+              <option value="2">2x Luck</option>
+              <option value="3">3x Luck</option>
+              <option value="10">10x Luck</option>
+            </select>
+            <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Set Luck</button>
+          </form>
+          <button type="button" id="admin-luck-everyone-btn" style="background:#388e3c;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;margin-bottom:1em;">Give luck to everyone</button>
+          <form id="admin-skip-timer-form" style="margin-bottom:1em;">
+            <select id="admin-skip-user" style="padding:0.5em;"></select>
+            <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Skip Click Timer</button>
+          </form>
+          <h3>Cooldown Controls</h3>
+          <form id="admin-cooldown-form" style="margin-bottom:0.5em;">
+            <label style="display:block;margin-bottom:0.25em;">Cooldown length (seconds)</label>
+            <input type="number" id="admin-cooldown-seconds" class="bubble-input" min="0" value="180" style="width:100%;margin-bottom:0.5em;" />
+            <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Update cooldown</button>
+          </form>
+          <button type="button" id="admin-set-3s-cooldown" style="background:#f57c00;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;margin-bottom:0.5em;">Set 3s cooldown</button>
+          <button type="button" id="admin-skip-cooldown-btn" style="background:#ffa000;color:#0d47a1;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;margin-bottom:1em;">Skip everyone’s cooldown</button>
+          <button id="admin-skip-all-btn" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Skip All Timers</button>
+        </div>
+        <button onclick="document.getElementById('admin-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <button id="open-admin-btn" style="display:none;position:fixed;bottom:24px;left:24px;z-index:1200;background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;">Admin Panel</button>
+    <button id="open-moderator-btn" style="display:none;position:fixed;bottom:24px;left:180px;z-index:1200;background:#42a5f5;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px rgba(66,165,245,0.8);cursor:pointer;">Staff Panel</button>
+
+    <!-- Chat Modal -->
+    <div id="gallery-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:2550;justify-content:center;align-items:center;">
+      <div class="bubble-panel" style="padding:2em;max-width:90vw;min-width:350px;text-align:center;max-height:90vh;overflow-y:auto;width:90%;">
+        <h2>Gallery Index</h2>
+        <p style="color:#0d47a1;">See every picture collected across bases.</p>
+        <div id="gallery-index" class="bubble-index"></div>
+        <div id="gallery-chat-section" style="margin-top:1.5em;text-align:left;">
+          <h3>Gallery Chat</h3>
+          <div id="gallery-chat-messages" style="height:180px;overflow-y:auto;background:#e3f2fd;padding:1em;border-radius:12px;border:1px solid rgba(25,118,210,0.3);"></div>
+          <form id="gallery-chat-form" style="display:flex;gap:0.5em;margin-top:0.5em;">
+            <input type="text" id="gallery-chat-input" placeholder="Staff message..." style="flex:1;padding:0.6em;border-radius:12px;border:1px solid rgba(25,118,210,0.5);">
+            <button type="submit" class="bubble-button" style="margin:0;">Send</button>
+          </form>
+          <p id="gallery-chat-hint" style="color:#1976d2;font-size:0.85em;margin-top:0.5em;">Only staff can chat here.</p>
+        </div>
+        <button onclick="document.getElementById('gallery-modal').style.display='none'" class="bubble-button" style="margin-top:1em;">Close</button>
+      </div>
+    </div>
+    <div id="chat-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:2500;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;">
+        <h2>Chat</h2>
+        <div id="chat-messages" style="height:200px;overflow-y:auto;background:#e3f2fd;padding:1em;border-radius:8px;margin-bottom:1em;text-align:left;"></div>
+        <form id="chat-form" style="display:flex;gap:1em;justify-content:center;">
+          <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1;padding:0.5em;border-radius:8px;border:1px solid #1976d2;">
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Send</button>
+        </form>
+        <button onclick="document.getElementById('chat-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <button id="open-chat-btn" style="position:fixed;bottom:24px;right:160px;z-index:1200;background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;">Chat</button>
+
+    <!-- Trading Modal -->
+    <div id="trade-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:2600;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;">
+        <h2>Trade with Online Users</h2>
+        <div id="trade-users-list" style="margin-bottom:2em;"></div>
+        <div id="trade-inventory-list" style="margin-bottom:2em;"></div>
+        <form id="trade-form" style="margin-bottom:1em;">
+          <select id="trade-user-select" style="padding:0.5em;"></select>
+          <select id="trade-image-select" style="padding:0.5em;"></select>
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Offer Trade</button>
+        </form>
+        <div id="trade-status" style="color:green;font-weight:bold;"></div>
+        <div id="trade-requests-list" style="max-height:220px;overflow-y:auto;text-align:left;background:#e3f2fd;padding:0.75em;border-radius:8px;margin-bottom:1em;"></div>
+        <button onclick="document.getElementById('trade-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <button id="open-trade-btn" style="position:fixed;bottom:24px;right:320px;z-index:1200;background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;">Trade</button>
+
+    <!-- Private Chat Modal -->
+    <div id="private-chat-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:2550;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;">
+        <h2>Private Chat</h2>
+        <form id="private-chat-select-form" style="margin-bottom:1em;">
+          <select id="private-chat-user-select" style="padding:0.5em;"></select>
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Start Chat</button>
+        </form>
+        <div id="private-chat-messages" style="height:200px;overflow-y:auto;background:#e3f2fd;padding:1em;border-radius:8px;margin-bottom:1em;text-align:left;"></div>
+        <form id="private-chat-form" style="display:flex;gap:1em;justify-content:center;">
+          <input type="text" id="private-chat-input" placeholder="Type a message..." style="flex:1;padding:0.5em;border-radius:8px;border:1px solid #1976d2;">
+          <button type="submit" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Send</button>
+        </form>
+        <button onclick="document.getElementById('private-chat-modal').style.display='none'" style="margin-top:1em;background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <button id="open-private-chat-btn" style="position:fixed;bottom:24px;right:480px;z-index:1200;background:#1976d2;color:#fff;padding:1em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #1976d2;cursor:pointer;">Private Chat</button>
+
+    <button id="logout-btn" style="position:fixed;top:24px;left:24px;z-index:1100;background:#d32f2f;color:#fff;padding:0.7em 2em;border:none;border-radius:12px;box-shadow:0 2px 8px #d32f2f;cursor:pointer;font-weight:bold;">Logout</button>
+
+    <div id="admin-confirm-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:4000;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;">
+        <h2 id="admin-confirm-title">Are you sure?</h2>
+        <p id="admin-confirm-message"></p>
+        <button id="admin-confirm-yes" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;margin-right:1em;">Yes</button>
+        <button id="admin-confirm-no" style="background:#d32f2f;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">No</button>
+      </div>
+    </div>
+    <div id="success-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,64,0.7);z-index:4100;justify-content:center;align-items:center;">
+      <div style="background:#fff;padding:2em;border-radius:16px;box-shadow:0 4px 24px #1976d2;max-width:90vw;min-width:350px;text-align:center;">
+        <h2 id="success-title">Success!</h2>
+        <p id="success-message"></p>
+        <button id="success-close" style="background:#1976d2;color:#fff;padding:0.5em 2em;border:none;border-radius:8px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

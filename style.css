@@ -1,0 +1,200 @@
+body {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+header, nav, footer {
+    background-color: #1976d2;
+    color: #fff;
+    padding: 1em;
+    border-radius: 8px;
+    margin-bottom: 1em;
+}
+
+main {
+    background-color: #bbdefb;
+    padding: 2em;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(13, 71, 161, 0.1);
+}
+
+button, input[type="submit"] {
+    background-color: #1565c0;
+    color: #fff;
+    border: none;
+    padding: 0.5em 1.5em;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #0d47a1;
+}
+
+a {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.bubble-panel {
+    background: linear-gradient(180deg, #f7fbff 0%, #e1f5fe 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(25, 118, 210, 0.3);
+    box-shadow: 0 14px 30px rgba(25, 118, 210, 0.25);
+}
+
+.bubble-form {
+    display: grid;
+    gap: 0.75em;
+    text-align: left;
+    margin-bottom: 1em;
+}
+
+.bubble-form label {
+    font-weight: 700;
+    font-size: 0.95em;
+    color: #0d47a1;
+}
+
+.bubble-input,
+.bubble-select {
+    border-radius: 14px;
+    border: 1px solid rgba(25, 118, 210, 0.6);
+    padding: 0.65em 0.85em;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 2px 6px rgba(25, 118, 210, 0.1);
+}
+
+.bubble-button {
+    border-radius: 14px;
+    border: none;
+    padding: 0.65em 1.5em;
+    background: linear-gradient(135deg, #42a5f5, #1e88e5);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 18px rgba(30, 136, 229, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bubble-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(30, 136, 229, 0.3);
+}
+
+#announcement-banner {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(96vw, 960px);
+    border-radius: 24px;
+    padding: 0.75em 1.25em;
+    display: none;
+    background: rgba(255, 236, 179, 0.9);
+    color: #0d47a1;
+    font-family: 'Fredoka', 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-size: 1.05em;
+    letter-spacing: 0.04em;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(13, 71, 161, 0.25);
+    z-index: 1600;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+}
+
+#announcement-banner .announcement-item {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 0.25em 0.75em;
+    margin-top: 0.25em;
+}
+
+#announcement-banner .announcement-item:first-child {
+    margin-top: 0;
+}
+
+#admin-announcement-form .bubble-button {
+    font-family: 'Fredoka', 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.bubble-button-danger {
+    background: linear-gradient(135deg, #ef5350, #d32f2f) !important;
+    box-shadow: 0 10px 20px rgba(211, 47, 47, 0.4) !important;
+}
+
+.bubble-index {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 1em;
+    border: 1px solid rgba(25, 118, 210, 0.45);
+    box-shadow: 0 6px 18px rgba(13, 71, 161, 0.15);
+}
+
+.bubble-index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    margin-top: 0.75em;
+}
+
+.bubble-index-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 14px;
+    padding: 0.85em 1em;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    border: 1px solid rgba(25, 118, 210, 0.5);
+    box-shadow: 0 6px 16px rgba(13, 71, 161, 0.12);
+}
+
+.bubble-index-info {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    flex: 1;
+}
+
+.bubble-index-title {
+    text-align: left;
+    font-size: 0.95em;
+}
+
+.bubble-index-title small {
+    color: rgba(13, 71, 161, 0.8);
+    font-size: 0.8em;
+    display: block;
+    margin-top: 0.25em;
+}
+
+.bubble-index-thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(25, 118, 210, 0.45);
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.15);
+}
+
+.bubble-index-actions {
+    display: flex;
+    gap: 0.4em;
+}
+
+.bubble-index-actions .bubble-button {
+    padding: 0.4em 0.9em;
+    font-weight: 600;
+    letter-spacing: normal;
+}
